@@ -18,11 +18,11 @@ jobs:
         distribution: 'temurin'
         java-version: '17'
 
-    - name: Build APK using standard build
+    - name: Setup Android SDK
+      uses: android-actions/setup-android@v2
+
+    - name: Build Debug APK
       run: |
-        export ANDROID_HOME=$HOME/android-sdk
-        mkdir -p $ANDROID_HOME
-        yes | sdkmanager --licenses || true
         gradle assembleDebug
 
     - name: Upload APK artifact
